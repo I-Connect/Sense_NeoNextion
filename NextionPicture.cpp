@@ -35,6 +35,14 @@ bool NextionPicture::setOpaqueness(uint8_t opaqueness)
   return setNumberProperty("aph", opaqueness);
 }
 
+#define OPAQUE_ENABLED 127
+#define OPAQUE_DISABLED 50
+
+bool NextionPicture::enable(bool enable)
+{
+  return setOpaqueness(enable ? OPAQUE_ENABLED : OPAQUE_DISABLED);
+}
+
 /*!
  * \brief Sets the picture to be displayed.
  * \param id Picture ID

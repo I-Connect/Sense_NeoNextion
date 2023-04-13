@@ -18,6 +18,7 @@ class NextionPicture : public INextionTouchable
 
     uint16_t getPictureID();
     bool setOpaqueness(uint8_t opaqueness);
+    bool enable(bool enable);
     bool setPictureID(uint16_t id);
 };
 
