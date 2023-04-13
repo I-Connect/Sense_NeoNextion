@@ -6,10 +6,10 @@
 /*!
  * \copydoc INextionWidget::INextionWidget
  */
-NextionPicture::NextionPicture(Nextion &nex, uint8_t page, uint8_t component,
-                               const char *name)
-    : INextionWidget(nex, page, component, name)
-    , INextionTouchable(nex, page, component, name)
+NextionPicture::NextionPicture(Nextion& nex, uint8_t page, uint8_t component,
+                               const char* name)
+  : INextionWidget(nex, page, component, name)
+  , INextionTouchable(nex, page, component, name)
 {
 }
 
@@ -20,6 +20,19 @@ NextionPicture::NextionPicture(Nextion &nex, uint8_t page, uint8_t component,
 uint16_t NextionPicture::getPictureID()
 {
   return getNumberProperty("pic");
+}
+
+/*!
+ * \brief Sets the opaciti of the picture.
+ * \param opacity value between 0 and 127
+ * \return True if successful
+ */
+bool NextionPicture::setOpaqueness(uint8_t opaqueness)
+{
+  if (opaqueness > 127) {
+    opaqueness = 127;
+  }
+  return setNumberProperty("aph", opaqueness);
 }
 
 /*!

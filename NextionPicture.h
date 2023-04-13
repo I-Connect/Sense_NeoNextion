@@ -12,12 +12,13 @@
  */
 class NextionPicture : public INextionTouchable
 {
-public:
-  NextionPicture(Nextion &nex, uint8_t page, uint8_t component,
-                 const char *name);
+  public:
+    NextionPicture(Nextion& nex, uint8_t page, uint8_t component,
+                   const char* name);
 
-  uint16_t getPictureID();
-  bool setPictureID(uint16_t id);
+    uint16_t getPictureID();
+    bool setOpaqueness(uint8_t opaqueness);
+    bool setPictureID(uint16_t id);
 };
 
 #endif
