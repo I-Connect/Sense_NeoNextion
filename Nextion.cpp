@@ -234,7 +234,7 @@ bool Nextion::drawPicture(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
  * \return True if successful
  */
 bool Nextion::drawStr(uint16_t x, uint16_t y, uint16_t w, uint16_t h,
-                      uint8_t fontID, char *str, uint32_t bgColour,
+                      uint8_t fontID, const char *str, uint32_t bgColour,
                       uint32_t fgColour, uint8_t bgType,
                       NextionFontAlignment xCentre,
                       NextionFontAlignment yCentre)
@@ -358,7 +358,7 @@ void Nextion::unregisterTouchable(INextionTouchable * touchable) {
  * \brief Sends a command to the device.
  * \param command Command to send
  */
-void Nextion::sendCommand(char *command)
+void Nextion::sendCommand(const char *command)
 {
   if (strcmp(command, "") == 0) {
     return;
